@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Battery Usage Predictor</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.dashboard-card{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.title{
+    font-weight:700;
+    text-align:center;
+}
+
+.result{
+    font-size:22px;
+    font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="dashboard-card">
+
+<h3 class="title mb-4">Screen Time vs Battery Usage Predictor</h3>
+
+<p class="text-center text-muted">
+Machine Learning Model (Simple Linear Regression)
+</p>
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label">Enter Screen Time (Hours)</label>
+
+<input 
+type="number"
+step="0.1"
+name="screen_time"
+min="0"
+max="10"
+class="form-control"
+placeholder="Example: 5"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-primary btn-lg">
+Predict Battery Usage
+</button>
+
+</div>
+
+</form>
+
+<hr>
+
+{% if submitted and prediction is not None %}
+
+<div class="alert alert-success text-center result">
+
+Predicted Battery Usage: <b>{{ prediction }} %</b>
+
+</div>
+
+{% endif %}
+
+{% if error %}
+
+<div class="alert alert-danger text-center">
+
+{{ error }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
